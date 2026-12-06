@@ -1,0 +1,17 @@
+# Local configuration contains database credentials.
+config/config.local.php
+
+# Runtime files
+storage/logs/*
+storage/sessions/*
+storage/locks/*
+!storage/logs/.gitkeep
+!storage/sessions/.gitkeep
+!storage/locks/.gitkeep
+
+# OS / editor noise
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+*.swp
