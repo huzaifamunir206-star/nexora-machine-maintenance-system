@@ -29,7 +29,13 @@ final class DashboardRepository extends Repository
                 (SELECT COUNT(*) FROM MAINTENANCE_WORK_ORDER WHERE work_status = 'IN_PROGRESS') AS in_progress_work_orders,
                 (SELECT COUNT(*) FROM MAINTENANCE_WORK_ORDER WHERE work_status NOT IN ('COMPLETED','CANCELLED') AND assigned_user_id IS NULL) AS unassigned_work_orders,
                 (SELECT COUNT(*) FROM MAINTENANCE_WORK_ORDER WHERE work_status = 'COMPLETED' AND YEAR(completed_at) = YEAR(CURDATE()) AND MONTH(completed_at) = MONTH(CURDATE())) AS completed_this_month,
-                (SELECT COUNT(*) FROM MAINTENANCE_ACTIVITY WHERE YEAR(activity_date) = YEAR(CURDATE()) AND MONTH(activity_date) = MONTH(CURDATE())) AS activities_this_month"
+                (SELECT COUNT(*) FROM MAINTENANCE_ACTIVITY WHERE YEAR(activity_date) = YEAR(CURDATE()) AND MONTH(activity_date) = MONTH(CURDATE())) AS activities_this_month,
+                (SELECT COUNT(*) FROM MAINTENANCE_WORK_ORDER WHERE work_status = 'COMPLETED' AND DATE(completed_at) = CURDATE()) AS completed_today,
+                (SELECT COUNT(*) FROM MAINTENANCE_ACTIVITY WHERE DATE(activity_date) = CURDATE()) AS activities_today,
+                (SELECT COUNT(*) FROM MAINTENANCE_WORK_ORDER WHERE work_status = 'ON_HOLD') AS on_hold_work_orders,
+                (SELECT COUNT(*) FROM MAINTENANCE_WORK_ORDER WHERE work_status NOT IN ('COMPLETED','CANCELLED') AND DATE(scheduled_start) = CURDATE()) AS scheduled_today,
+                (SELECT COUNT(*) FROM ALERT WHERE DATE(generated_at) = CURDATE()) AS alerts_today,
+                (SELECT COUNT(*) FROM MAINTENANCE_WORK_ORDER WHERE work_status NOT IN ('COMPLETED','CANCELLED') AND assigned_user_id IS NOT NULL) AS assigned_active_work_orders"
         );
 
         return array_map(static fn ($value): int => (int) $value, $row ?? []);
@@ -121,6 +127,45 @@ final class DashboardRepository extends Repository
              LEFT JOIN MACHINE m ON m.plant_id = p.plant_id
              GROUP BY p.plant_id, p.plant_name
              ORDER BY total DESC, p.plant_name"
+        );
+    }
+
+    public function dailyOperations(int $days = 7): array
+    {
+        $offset = max(0, min(29, $days - 1));
+
+        return $this->fetchAll(
+            "WITH RECURSIVE date_series AS (
+                SELECT DATE_SUB(CURDATE(), INTERVAL :offset DAY) AS operation_day
+                UNION ALL
+                SELECT DATE_ADD(operation_day, INTERVAL 1 DAY)
+                FROM date_series
+                WHERE operation_day < CURDATE()
+             )
+             SELECT
+                DATE_FORMAT(ds.operation_day, '%a') AS label,
+                DATE(ds.operation_day) AS operation_day,
+                (SELECT COUNT(*) FROM ALERT a WHERE DATE(a.generated_at) = ds.operation_day) AS alerts,
+                (SELECT COUNT(*) FROM MAINTENANCE_WORK_ORDER wo WHERE DATE(wo.completed_at) = ds.operation_day) AS completed
+             FROM date_series ds
+             ORDER BY ds.operation_day",
+            ['offset' => $offset]
+        );
+    }
+
+    public function dailySchedules(int $limit = 4): array
+    {
+        return $this->fetchAll(
+            "SELECT ms.*, m.machine_name, m.serial_no, p.plant_name,
+                    mt.type_name AS maintenance_type
+             FROM MAINTENANCE_SCHEDULE ms
+             JOIN MACHINE m ON m.machine_id = ms.machine_id
+             JOIN PLANT p ON p.plant_id = m.plant_id
+             JOIN MAINTENANCE_TYPE mt ON mt.maintenance_type_id = ms.maintenance_type_id
+             WHERE ms.schedule_status = 'ACTIVE'
+               AND ms.next_due_date <= CURDATE()
+             ORDER BY ms.next_due_date, ms.schedule_name
+             LIMIT {$limit}"
         );
     }
 

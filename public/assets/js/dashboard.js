@@ -8,25 +8,25 @@
 
     const endpoint = root.dataset.endpoint || '/api/dashboard';
     const palette = {
-        cyan: '#22d3ee',
-        cyanSoft: 'rgba(34, 211, 238, 0.12)',
-        amber: '#fbbf24',
-        orange: '#fb923c',
-        red: '#fb7185',
-        green: '#34d399',
-        blue: '#60a5fa',
-        violet: '#a78bfa',
-        muted: '#64748b',
-        grid: 'rgba(148, 163, 184, 0.09)',
-        text: '#8fa0b8'
+        brass: '#e8c07a',
+        brassSoft: 'rgba(232, 192, 122, 0.16)',
+        sage: '#8fc7a8',
+        sageSoft: 'rgba(143, 199, 168, 0.14)',
+        terracotta: '#e58a7c',
+        amber: '#e7b56b',
+        mist: '#8eb7cf',
+        ivory: '#f5f0e4',
+        muted: '#9fac9d',
+        grid: 'rgba(232, 224, 204, 0.08)',
+        canvas: '#0a160f'
     };
 
-    Chart.defaults.color = palette.text;
+    Chart.defaults.color = palette.muted;
     Chart.defaults.font.family = "'Inter', 'Segoe UI', system-ui, sans-serif";
     Chart.defaults.font.size = 10;
     Chart.defaults.borderColor = palette.grid;
 
-    const baseLegend = {
+    const legend = {
         position: 'bottom',
         labels: {
             boxWidth: 7,
@@ -34,8 +34,22 @@
             usePointStyle: true,
             pointStyle: 'rectRounded',
             padding: 14,
-            color: palette.text,
+            color: palette.muted,
             font: { size: 10 }
+        }
+    };
+
+    const baseScales = {
+        x: {
+            grid: { display: false },
+            border: { display: false },
+            ticks: { color: palette.muted, font: { size: 10 } }
+        },
+        y: {
+            beginAtZero: true,
+            ticks: { precision: 0, color: palette.muted, font: { size: 10 } },
+            grid: { color: palette.grid, drawTicks: false },
+            border: { display: false }
         }
     };
 
@@ -43,7 +57,7 @@
         responsive: true,
         maintainAspectRatio: false,
         cutout: '68%',
-        plugins: { legend: baseLegend },
+        plugins: { legend },
         animation: { duration: 550 }
     };
 
@@ -52,51 +66,64 @@
         maintainAspectRatio: false,
         interaction: { intersect: false, mode: 'index' },
         plugins: { legend: { display: false } },
-        scales: {
-            x: {
-                grid: { display: false },
-                border: { display: false },
-                ticks: { color: palette.text, font: { size: 10 } }
-            },
-            y: {
-                beginAtZero: true,
-                ticks: { precision: 0, color: palette.text, font: { size: 10 } },
-                grid: { color: palette.grid, drawTicks: false },
-                border: { display: false }
-            }
-        }
+        scales: baseScales
     };
 
     const barOptions = {
         responsive: true,
         maintainAspectRatio: false,
         plugins: { legend: { display: false } },
-        scales: {
-            x: {
-                grid: { display: false },
-                border: { display: false },
-                ticks: { color: palette.text, font: { size: 10 } }
-            },
-            y: {
-                beginAtZero: true,
-                ticks: { precision: 0, color: palette.text, font: { size: 10 } },
-                grid: { color: palette.grid, drawTicks: false },
-                border: { display: false }
-            }
-        }
+        scales: baseScales
     };
 
     const charts = {};
 
-    const alertPriorityCanvas = document.getElementById('chartAlertPriority');
-    if (alertPriorityCanvas) {
-        charts.alertPriority = new Chart(alertPriorityCanvas, {
+    const dailyCanvas = document.getElementById('chartDailyWorkload');
+    if (dailyCanvas) {
+        charts.daily = new Chart(dailyCanvas, {
+            type: 'bar',
+            data: {
+                labels: [],
+                datasets: [
+                    {
+                        label: 'Alerts raised',
+                        data: [],
+                        backgroundColor: palette.brass,
+                        borderRadius: 4,
+                        borderSkipped: false,
+                        barThickness: 13
+                    },
+                    {
+                        label: 'Completed',
+                        data: [],
+                        backgroundColor: palette.sage,
+                        borderRadius: 4,
+                        borderSkipped: false,
+                        barThickness: 13
+                    }
+                ]
+            },
+            options: {
+                ...barOptions,
+                plugins: {
+                    legend: {
+                        ...legend,
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+    }
+
+    const alertCanvas = document.getElementById('chartAlertPriority');
+    if (alertCanvas) {
+        charts.alertPriority = new Chart(alertCanvas, {
             type: 'doughnut',
             data: {
                 labels: ['Critical', 'High', 'Medium', 'Low'],
                 datasets: [{
                     data: [0, 0, 0, 0],
-                    backgroundColor: [palette.red, palette.orange, palette.amber, palette.muted],
+                    backgroundColor: [palette.terracotta, palette.amber, palette.brass, palette.muted],
                     borderWidth: 0,
                     hoverOffset: 3
                 }]
@@ -113,7 +140,7 @@
                 labels: ['Open', 'Assigned', 'In progress', 'On hold', 'Completed', 'Cancelled'],
                 datasets: [{
                     data: [0, 0, 0, 0, 0, 0],
-                    backgroundColor: [palette.blue, palette.cyan, palette.amber, palette.violet, palette.green, palette.muted],
+                    backgroundColor: [palette.mist, palette.brass, palette.sage, palette.amber, '#b9dcc7', palette.muted],
                     borderRadius: 5,
                     borderSkipped: false,
                     barThickness: 22
@@ -132,14 +159,14 @@
                 datasets: [{
                     label: 'Completed',
                     data: [],
-                    borderColor: palette.cyan,
+                    borderColor: palette.brass,
                     backgroundColor: (context) => {
                         const chart = context.chart;
                         const area = chart.chartArea;
-                        if (!area) return palette.cyanSoft;
+                        if (!area) return palette.brassSoft;
                         const gradient = chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
-                        gradient.addColorStop(0, 'rgba(34, 211, 238, 0.28)');
-                        gradient.addColorStop(1, 'rgba(34, 211, 238, 0.01)');
+                        gradient.addColorStop(0, 'rgba(232, 192, 122, 0.25)');
+                        gradient.addColorStop(1, 'rgba(232, 192, 122, 0.01)');
                         return gradient;
                     },
                     fill: true,
@@ -147,8 +174,8 @@
                     borderWidth: 2,
                     pointRadius: 3,
                     pointHoverRadius: 5,
-                    pointBackgroundColor: palette.cyan,
-                    pointBorderColor: '#081220',
+                    pointBackgroundColor: palette.brass,
+                    pointBorderColor: palette.canvas,
                     pointBorderWidth: 2
                 }]
             },
@@ -164,11 +191,11 @@
                 labels: [],
                 datasets: [{
                     data: [],
-                    backgroundColor: palette.cyanSoft,
-                    borderColor: palette.cyan,
-                    borderWidth: 1,
+                    backgroundColor: 'rgba(232, 192, 122, 0.58)',
+                    borderColor: 'transparent',
+                    borderWidth: 0,
                     borderRadius: 5,
-                    barThickness: 15
+                    barThickness: 16
                 }]
             },
             options: {
@@ -177,14 +204,14 @@
                 scales: {
                     x: {
                         beginAtZero: true,
-                        ticks: { precision: 0, color: palette.text, font: { size: 10 } },
+                        ticks: { precision: 0, color: palette.muted, font: { size: 10 } },
                         grid: { color: palette.grid, drawTicks: false },
                         border: { display: false }
                     },
                     y: {
                         grid: { display: false },
                         border: { display: false },
-                        ticks: { color: palette.text, font: { size: 10 } }
+                        ticks: { color: palette.muted, font: { size: 10 } }
                     }
                 }
             }
@@ -206,32 +233,40 @@
 
     const updateCharts = (payload) => {
         if (!payload.charts) return;
-        const chartsData = payload.charts;
+        const data = payload.charts;
 
-        if (charts.alertPriority && chartsData.alert_priority) {
-            charts.alertPriority.data.datasets[0].data = chartsData.alert_priority.data;
+        if (charts.daily && data.daily_operations) {
+            charts.daily.data.labels = data.daily_operations.labels || [];
+            charts.daily.data.datasets[0].data = data.daily_operations.alerts || [];
+            charts.daily.data.datasets[1].data = data.daily_operations.completed || [];
+            charts.daily.update();
+            toggleEmpty('daily', totalOf(data.daily_operations.alerts) + totalOf(data.daily_operations.completed) === 0);
+        }
+
+        if (charts.alertPriority && data.alert_priority) {
+            charts.alertPriority.data.datasets[0].data = data.alert_priority.data;
             charts.alertPriority.update();
-            toggleEmpty('alertPriority', totalOf(chartsData.alert_priority.data) === 0);
+            toggleEmpty('alertPriority', totalOf(data.alert_priority.data) === 0);
         }
 
-        if (charts.workOrders && chartsData.work_order_status) {
-            charts.workOrders.data.datasets[0].data = chartsData.work_order_status.data;
+        if (charts.workOrders && data.work_order_status) {
+            charts.workOrders.data.datasets[0].data = data.work_order_status.data;
             charts.workOrders.update();
-            toggleEmpty('workOrders', totalOf(chartsData.work_order_status.data) === 0);
+            toggleEmpty('workOrders', totalOf(data.work_order_status.data) === 0);
         }
 
-        if (charts.monthly && chartsData.monthly_completions) {
-            charts.monthly.data.labels = chartsData.monthly_completions.labels;
-            charts.monthly.data.datasets[0].data = chartsData.monthly_completions.data;
+        if (charts.monthly && data.monthly_completions) {
+            charts.monthly.data.labels = data.monthly_completions.labels;
+            charts.monthly.data.datasets[0].data = data.monthly_completions.data;
             charts.monthly.update();
-            toggleEmpty('monthly', totalOf(chartsData.monthly_completions.data) === 0);
+            toggleEmpty('monthly', totalOf(data.monthly_completions.data) === 0);
         }
 
-        if (charts.types && chartsData.maintenance_types) {
-            charts.types.data.labels = chartsData.maintenance_types.labels;
-            charts.types.data.datasets[0].data = chartsData.maintenance_types.data;
+        if (charts.types && data.maintenance_types) {
+            charts.types.data.labels = data.maintenance_types.labels;
+            charts.types.data.datasets[0].data = data.maintenance_types.data;
             charts.types.update();
-            toggleEmpty('types', totalOf(chartsData.maintenance_types.data) === 0);
+            toggleEmpty('types', totalOf(data.maintenance_types.data) === 0);
         }
     };
 
@@ -259,10 +294,10 @@
 
             if (updated) {
                 const date = new Date(payload.generated_at.replace(' ', 'T'));
-                updated.textContent = 'Updated ' + date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                updated.textContent = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
             }
         } catch (error) {
-            if (updated) updated.textContent = 'Live refresh paused';
+            if (updated) updated.textContent = 'Refresh paused';
         }
     };
 
@@ -274,6 +309,5 @@
         if (!document.hidden) refresh();
     });
 
-    // Initial empty overlays until data arrives.
-    ['alertPriority', 'workOrders', 'monthly', 'types'].forEach((name) => toggleEmpty(name, true));
+    ['daily', 'alertPriority', 'workOrders', 'monthly', 'types'].forEach((name) => toggleEmpty(name, true));
 })();

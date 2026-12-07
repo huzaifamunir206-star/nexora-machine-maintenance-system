@@ -30,7 +30,7 @@ if (has_role('ADMIN')) {
 }
 ?>
 <div class="sidebar-inner">
-    <a class="brand" href="/dashboard" aria-label="<?= e($appName) ?> dashboard">
+    <a class="brand" href="/dashboard" aria-label="<?= e($appName) ?> dashboard" title="<?= e($appName) ?> dashboard">
         <span class="brand-mark" aria-hidden="true">
             <svg viewBox="0 0 44 44" fill="none">
                 <path d="M22 3.5 38.2 12.7v18.6L22 40.5 5.8 31.3V12.7L22 3.5Z" stroke="currentColor" stroke-width="1.6"/>
@@ -40,9 +40,14 @@ if (has_role('ADMIN')) {
         </span>
         <span class="brand-copy">
             <strong><?= e($appName) ?></strong>
-            <small>Maintenance control</small>
+            <small>Alert maintenance system</small>
         </span>
     </a>
+
+    <div class="sidebar-signal" title="Operational data is loaded from MySQL">
+        <span class="signal-dot"></span>
+        <span>Live operations</span>
+    </div>
 
     <nav class="sidebar-nav" aria-label="Primary navigation">
         <?php foreach ($navSections as $section => $items): ?>
@@ -50,7 +55,7 @@ if (has_role('ADMIN')) {
                 <span class="nav-section-label"><?= e($section) ?></span>
                 <?php foreach ($items as $item): ?>
                     <?php $active = current_path_is($item['match']); ?>
-                    <a class="nav-link <?= $active ? 'is-active' : '' ?>" href="<?= e($item['href']) ?>" <?= $active ? 'aria-current="page"' : '' ?>>
+                    <a class="nav-link <?= $active ? 'is-active' : '' ?>" href="<?= e($item['href']) ?>" title="<?= e($item['label']) ?>" <?= $active ? 'aria-current="page"' : '' ?>>
                         <span class="nav-icon"><i class="bi <?= e($item['icon']) ?>"></i></span>
                         <span><?= e($item['label']) ?></span>
                         <?php if ($active): ?><span class="nav-active-mark"></span><?php endif; ?>
@@ -61,7 +66,7 @@ if (has_role('ADMIN')) {
     </nav>
 
     <div class="sidebar-foot">
-        <a class="sidebar-notifications" href="/notifications">
+        <a class="sidebar-notifications" href="/notifications" title="Notifications">
             <span class="sidebar-notification-icon"><i class="bi bi-bell"></i></span>
             <span>
                 <strong>Notifications</strong>

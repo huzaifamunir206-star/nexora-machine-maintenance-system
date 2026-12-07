@@ -10,13 +10,14 @@ $appName = config('app.name', 'NEXORA');
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#060b15">
+    <meta name="theme-color" content="#07110c">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
     <title><?= e($title) ?> · <?= e($appName) ?></title>
     <link rel="icon" href="<?= e(asset('img/favicon.svg')) ?>" type="image/svg+xml">
     <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap/css/bootstrap.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap-icons/font/bootstrap-icons.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/theme-v2.css')) ?>">
 </head>
 <body class="auth-body">
 <div class="ambient ambient-a"></div>
@@ -34,7 +35,7 @@ $appName = config('app.name', 'NEXORA');
             </span>
             <span class="brand-copy">
                 <strong><?= e($appName) ?></strong>
-                <small>Machine Maintenance Control</small>
+                <small>Alert maintenance system</small>
             </span>
         </a>
 

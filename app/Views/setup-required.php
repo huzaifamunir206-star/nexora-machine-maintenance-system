@@ -11,6 +11,7 @@ $appName = config('app.name', 'NEXORA');
     <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap/css/bootstrap.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap-icons/font/bootstrap-icons.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/theme-v2.css')) ?>">
 </head>
 <body class="auth-body">
 <div class="ambient ambient-a"></div>

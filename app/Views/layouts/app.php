@@ -16,31 +16,30 @@ $appName = config('app.name', 'NEXORA');
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#060b15">
+    <meta name="theme-color" content="#07110c">
     <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
     <title><?= e($title) ?> · <?= e($appName) ?></title>
     <link rel="icon" href="<?= e(asset('img/favicon.svg')) ?>" type="image/svg+xml">
     <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap/css/bootstrap.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap-icons/font/bootstrap-icons.min.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset('css/theme-v2.css')) ?>">
 </head>
 <body class="app-body <?= e($bodyClass) ?>">
 <div class="ambient ambient-a"></div>
 <div class="ambient ambient-b"></div>
+<div class="ambient ambient-c"></div>
 
 <div class="app-shell">
-    <aside class="app-sidebar d-none d-lg-flex">
+    <aside class="app-sidebar" aria-label="Primary sidebar">
         <?php \App\Core\View::partial('partials/sidebar-nav', ['authUser' => $authUser, 'currentPath' => $currentPath, 'unreadCount' => $unreadCount]); ?>
     </aside>
 
     <div class="app-main">
         <header class="app-topbar">
             <div class="topbar-left">
-                <button class="icon-btn d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Open navigation">
-                    <i class="bi bi-list"></i>
-                </button>
                 <div class="topbar-context">
-                    <span class="topbar-kicker"><?= e($appName) ?> / Maintenance operations</span>
+                    <span class="topbar-kicker"><?= e($appName) ?> / <strong><?= e($pageTitle) ?></strong></span>
                     <span class="topbar-date"><i class="bi bi-calendar3"></i> <?= e(date('D, d M Y')) ?></span>
                 </div>
             </div>
@@ -137,18 +136,6 @@ $appName = config('app.name', 'NEXORA');
             <span>© <?= e(date('Y')) ?> <?= e($appName) ?> <span class="footer-sep">/</span> Machine Maintenance Alert Management</span>
             <span class="footer-meta"><i class="bi bi-shield-check"></i> Authenticated workspace</span>
         </footer>
-    </div>
-</div>
-
-<div class="offcanvas offcanvas-start mobile-sidebar" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
-    <div class="offcanvas-header">
-        <span class="offcanvas-title visually-hidden" id="mobileNavLabel">Navigation</span>
-        <button type="button" class="icon-btn ms-auto" data-bs-dismiss="offcanvas" aria-label="Close">
-            <i class="bi bi-x-lg"></i>
-        </button>
-    </div>
-    <div class="offcanvas-body p-0">
-        <?php \App\Core\View::partial('partials/sidebar-nav', ['authUser' => $authUser, 'currentPath' => $currentPath, 'mobile' => true, 'unreadCount' => $unreadCount]); ?>
     </div>
 </div>
 
