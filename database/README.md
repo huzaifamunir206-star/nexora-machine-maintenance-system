@@ -2,6 +2,14 @@
 
 The application database is **machine_maintenance_alerts**.
 
+## Complete submission script with values
+
+`Alert_Maintenance_System_Complete_Install.sql` is the single-file version prepared for the class submission. It includes the 10 tables, 2 views, real demo password hashes, plants, machines, schedules, alerts, work orders, activities and notifications.
+
+**It starts with `DROP TABLE` statements and is intended only for an empty/development database.** Do not run it against a database containing data you need to keep.
+
+The non-destructive scripts below remain the safe option for an existing database.
+
 ## Safe execution order in MySQL Workbench
 
 1. `01_schema.sql` — creates the 10 tables with `CREATE TABLE IF NOT EXISTS`. No `DROP`, no `TRUNCATE`.

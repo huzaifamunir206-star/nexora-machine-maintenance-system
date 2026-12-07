@@ -168,6 +168,8 @@ php bin\create_user.php
 
 The original SQL file in Downloads contains `DROP TABLE` statements. **Do not run it again** against a live database. The scripts in `database/` are the safe versions.
 
+For the class submission, `database/Alert_Maintenance_System_Complete_Install.sql` is a single fresh-install script with all demo values and real password hashes. It also contains `DROP TABLE` statements, so use it only on an empty/development database.
+
 ---
 
 ## 6. Automatic alerts
