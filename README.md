@@ -1,6 +1,11 @@
-# NEXORA — Machine Maintenance Alert Management System
+# Alert Maintenance System
+### Machine Maintenance Alert Management System — NEXORA interface
 
 A complete local web application for industrial machine maintenance: plants, machines, maintenance schedules, automatic alerts, technician assignments, work orders, activity history, notifications, and reports.
+
+## Complete submission package
+
+[Download the complete ZIP — report, SQL with demo values, frontend, presentation, ERD and screenshots](https://github.com/huzaifamunir206-star/nexora-machine-maintenance-system/releases/tag/v1.0.0)
 
 Built with **core PHP 8 + PDO + MySQL 8.0**, **Bootstrap 5**, custom CSS and **Chart.js**. No XAMPP, Apache bundle, Laravel, React, Node.js, MongoDB, IoT, sensors, or AI.
 
