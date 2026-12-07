@@ -119,6 +119,12 @@ Or use the helper:
 powershell -ExecutionPolicy Bypass -File scripts\start-server.ps1
 ```
 
+If port 8000 is already used by another local project, the helper automatically selects 8080 or the next free port. You can also force a port:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\start-server.ps1 -Port 8080
+```
+
 Open:
 
 ```text

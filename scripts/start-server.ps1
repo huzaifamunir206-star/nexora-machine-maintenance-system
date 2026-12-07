@@ -24,8 +24,21 @@ if (-not (Test-Path (Join-Path $root 'config\config.local.php'))) {
     exit 1
 }
 
+$requestedPort = $Port
+while (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) {
+    $Port++
+    if ($Port -gt $requestedPort + 25) {
+        Write-Host "No free port was found near $requestedPort." -ForegroundColor Red
+        exit 1
+    }
+}
+
+if ($Port -ne $requestedPort) {
+    Write-Host "Port $requestedPort is already in use; starting NEXORA on port $Port instead." -ForegroundColor Yellow
+}
+
 Write-Host ''
-Write-Host '  NEXORA - Machine Maintenance Control' -ForegroundColor Cyan
+Write-Host '  NEXORA - Alert Maintenance System' -ForegroundColor Cyan
 Write-Host "  Local server: http://127.0.0.1:$Port" -ForegroundColor White
 Write-Host '  Press Ctrl+C to stop.' -ForegroundColor DarkGray
 Write-Host ''
