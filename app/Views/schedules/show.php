@@ -36,7 +36,7 @@ if ($canManage && $isActive) {
                 <div class="detail-item"><dt>Machine</dt><dd><a href="/machines/<?= (int) $schedule['machine_id'] ?>"><?= e($schedule['machine_name']) ?></a><br><small><?= e($schedule['serial_no']) ?></small></dd></div>
                 <div class="detail-item"><dt>Plant</dt><dd><?= e($schedule['plant_name']) ?> · <?= e($schedule['plant_location']) ?></dd></div>
                 <div class="detail-item"><dt>Maintenance type</dt><dd><?= e($schedule['maintenance_type']) ?></dd></div>
-                <div class="detail-item"><dt>Frequency</dt><dd><?= $schedule['frequency_value'] ? e($schedule['frequency_value'] . ' ' . strtolower($schedule['frequency_unit'])) : 'One-time service' ?></dd></div>
+                <div class="detail-item"><dt>Frequency</dt><dd><?= e(frequency_label($schedule['frequency_value'] ?? null, $schedule['frequency_unit'] ?? null)) === 'One-time' ? 'One-time service' : e(frequency_label($schedule['frequency_value'] ?? null, $schedule['frequency_unit'] ?? null)) ?></dd></div>
                 <div class="detail-item"><dt>Last maintenance</dt><dd><?= e(format_date($schedule['last_maintenance_date'], 'No recorded service')) ?></dd></div>
                 <div class="detail-item"><dt>Next due date</dt><dd class="<?= is_overdue($schedule['next_due_date']) ? 'text-danger-soft' : '' ?>"><?= e(format_date($schedule['next_due_date'])) ?> · <?= e(due_label($schedule['next_due_date'])) ?></dd></div>
                 <div class="detail-item"><dt>Reminder window</dt><dd><?= (int) $schedule['reminder_days'] ?> day(s)</dd></div>

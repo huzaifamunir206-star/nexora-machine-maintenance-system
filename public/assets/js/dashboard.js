@@ -8,17 +8,17 @@
 
     const endpoint = root.dataset.endpoint || '/api/dashboard';
     const palette = {
-        brass: '#e8c07a',
-        brassSoft: 'rgba(232, 192, 122, 0.16)',
-        sage: '#8fc7a8',
-        sageSoft: 'rgba(143, 199, 168, 0.14)',
-        terracotta: '#e58a7c',
-        amber: '#e7b56b',
-        mist: '#8eb7cf',
-        ivory: '#f5f0e4',
-        muted: '#9fac9d',
-        grid: 'rgba(232, 224, 204, 0.08)',
-        canvas: '#0a160f'
+        brass: '#1f7a5c',
+        brassSoft: 'rgba(31, 122, 92, 0.16)',
+        sage: '#4a9d7c',
+        sageSoft: 'rgba(74, 157, 124, 0.16)',
+        terracotta: '#c4453c',
+        amber: '#c48a2a',
+        mist: '#4f8fc0',
+        ivory: '#14231b',
+        muted: '#5d7066',
+        grid: 'rgba(20, 45, 32, 0.08)',
+        canvas: '#ffffff'
     };
 
     Chart.defaults.color = palette.muted;
@@ -140,7 +140,7 @@
                 labels: ['Open', 'Assigned', 'In progress', 'On hold', 'Completed', 'Cancelled'],
                 datasets: [{
                     data: [0, 0, 0, 0, 0, 0],
-                    backgroundColor: [palette.mist, palette.brass, palette.sage, palette.amber, '#b9dcc7', palette.muted],
+                    backgroundColor: [palette.mist, palette.brass, palette.sage, palette.amber, '#8cc4a8', palette.muted],
                     borderRadius: 5,
                     borderSkipped: false,
                     barThickness: 22
@@ -165,8 +165,8 @@
                         const area = chart.chartArea;
                         if (!area) return palette.brassSoft;
                         const gradient = chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
-                        gradient.addColorStop(0, 'rgba(232, 192, 122, 0.25)');
-                        gradient.addColorStop(1, 'rgba(232, 192, 122, 0.01)');
+                        gradient.addColorStop(0, 'rgba(31, 122, 92, 0.22)');
+                        gradient.addColorStop(1, 'rgba(31, 122, 92, 0.01)');
                         return gradient;
                     },
                     fill: true,
@@ -191,7 +191,7 @@
                 labels: [],
                 datasets: [{
                     data: [],
-                    backgroundColor: 'rgba(232, 192, 122, 0.58)',
+                    backgroundColor: 'rgba(31, 122, 92, 0.55)',
                     borderColor: 'transparent',
                     borderWidth: 0,
                     borderRadius: 5,

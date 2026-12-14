@@ -14,17 +14,17 @@
     }
 
     const palette = {
-        cyan: '#e8c07a',
-        cyanSoft: 'rgba(232, 192, 122, 0.14)',
-        amber: '#e7b56b',
-        orange: '#d99472',
-        red: '#e58a7c',
-        green: '#8fc7a8',
-        blue: '#8eb7cf',
-        violet: '#a9c4b0',
-        muted: '#7c8b7e',
-        grid: 'rgba(232, 224, 204, 0.08)',
-        text: '#9fac9d'
+        cyan: '#1f7a5c',
+        cyanSoft: 'rgba(31, 122, 92, 0.14)',
+        amber: '#c48a2a',
+        orange: '#c26437',
+        red: '#c4453c',
+        green: '#3f9a73',
+        blue: '#4f8fc0',
+        violet: '#6b5bc7',
+        muted: '#7d8d84',
+        grid: 'rgba(20, 45, 32, 0.08)',
+        text: '#5d7066'
     };
 
     Chart.defaults.color = palette.text;
@@ -67,7 +67,7 @@
                     tension: 0.36,
                     pointRadius: isLine ? 3 : 0,
                     pointBackgroundColor: palette.cyan,
-                    pointBorderColor: '#0a160f',
+                    pointBorderColor: '#ffffff',
                     pointBorderWidth: 2,
                     hoverOffset: isDoughnut ? 3 : 0
                 }]

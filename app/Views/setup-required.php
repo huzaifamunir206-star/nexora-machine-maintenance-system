@@ -33,10 +33,10 @@ $appName = config('app.name', 'NEXORA');
             <p class="mt-3">The application is installed, but the local MySQL credentials are still a placeholder. Run the interactive installer once from the project folder.</p>
             <div class="form-section my-4">
                 <div class="section-title"><i class="bi bi-terminal"></i> Run in PowerShell</div>
-                <code style="display:block;color:#c9f8ff;font-size:.82rem;">php bin\setup.php</code>
+                <code style="display:block;color:#145c46;font-size:.82rem;">php bin\setup.php</code>
             </div>
             <p class="mb-2">The installer will:</p>
-            <ul style="color:#8fa0b8;font-size:.8rem;line-height:1.8;padding-left:1.1rem;">
+            <ul style="color:#5d7066;font-size:.8rem;line-height:1.8;padding-left:1.1rem;">
                 <li>Create or update the <strong>machine_maintenance_alerts</strong> database.</li>
                 <li>Apply the non-destructive schema, views and reference data.</li>
                 <li>Create a least-privilege MySQL application user.</li>

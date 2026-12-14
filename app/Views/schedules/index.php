@@ -113,7 +113,7 @@ $pageActions = $canManage ? '<a href="/schedules/create" class="btn btn-primary"
                             </div>
                         </td>
                         <td><?= e($schedule['maintenance_type']) ?></td>
-                        <td><?= $schedule['frequency_value'] ? e($schedule['frequency_value'] . ' ' . strtolower($schedule['frequency_unit'])) : 'One-time' ?></td>
+                        <td><?= e(frequency_label($schedule['frequency_value'] ?? null, $schedule['frequency_unit'] ?? null)) ?></td>
                         <td class="text-nowrap <?= is_overdue($schedule['next_due_date']) ? 'text-danger-soft' : '' ?>"><?= e(format_date($schedule['next_due_date'])) ?></td>
                         <td><?= (int) $schedule['reminder_days'] ?> days</td>
                         <td><span class="badge-soft <?= (int) $schedule['open_alert_count'] > 0 ? 'text-danger-soft' : '' ?>"><?= (int) $schedule['open_alert_count'] ?></span></td>

@@ -311,6 +311,20 @@ if (!function_exists('role_class')) {
     }
 }
 
+if (!function_exists('frequency_label')) {
+    function frequency_label($value, ?string $unit): string
+    {
+        if (empty($value) || $unit === null || trim($unit) === '') {
+            return 'One-time';
+        }
+        $label = strtolower(trim($unit));
+        if ((int) $value === 1) {
+            $label = rtrim($label, 's');
+        }
+        return (int) $value . ' ' . $label;
+    }
+}
+
 if (!function_exists('labelize')) {
     function labelize(?string $value): string
     {

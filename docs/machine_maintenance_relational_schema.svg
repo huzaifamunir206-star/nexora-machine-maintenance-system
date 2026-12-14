@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1270" viewBox="0 0 1500 1270">
+<defs>
+  <filter id="cardShadow" x="-10%" y="-10%" width="120%" height="135%">
+    <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#1B2A22" flood-opacity="0.06"/>
+  </filter>
+  <style>
+    .sans { font-family: 'Segoe UI', 'Inter', Arial, sans-serif; }
+    .serif { font-family: Georgia, 'Times New Roman', serif; }
+    .mono { font-family: 'Cascadia Mono', Consolas, monospace; }
+  </style>
+</defs>
+<rect width="1500" height="1270" fill="#F6F7F3"/>
+<rect x="16" y="16" width="1468" height="1238" rx="22" fill="#FFFFFF" stroke="#E7E9E1" stroke-width="1.5"/>
+<text x="50" y="64" class="sans" font-size="12.5" font-weight="700" letter-spacing="3.4" fill="#A65B21">DATABASE DESIGN · STEP 06</text>
+<text x="48" y="108" class="serif" font-size="36" font-weight="700" fill="#18261F">Relational Schema<tspan fill="#1F7A5C">.</tspan></text>
+<text x="1450" y="66" text-anchor="end" class="sans" font-size="14.5" font-weight="700" fill="#18261F">Alert Maintenance System</text>
+<text x="1450" y="88" text-anchor="end" class="sans" font-size="11.5" fill="#52645A">ERD converted into 10 InnoDB tables in machine_maintenance_alerts.</text>
+<text x="1450" y="106" text-anchor="end" class="sans" font-size="11.5" fill="#52645A">Key columns are shown; FK arrows name the referenced table and column.</text>
+
+<rect x="50" y="139" width="27" height="18" rx="5" fill="#173F32"/><text x="63.5" y="152" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFF">PK</text><text x="85" y="152" class="sans" font-size="11.5" fill="#52645A">primary key</text>
+<rect x="220" y="139" width="27" height="18" rx="5" fill="#F4E8D5"/><text x="233.5" y="152" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text><text x="255" y="152" class="sans" font-size="11.5" fill="#52645A">foreign key</text>
+<text x="392" y="152" class="sans" font-size="11.5" fill="#52645A">→ referenced table (NULL = optional reference)</text>
+<line x1="50" y1="172" x2="1450" y2="172" stroke="#EDF0EA" stroke-width="1.2"/>
+<text x="50" y="200" class="sans" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#7D8D84">01  CORE ENTITIES &amp; PLANNING</text>
+<text x="784" y="200" class="sans" font-size="11.5" font-weight="700" letter-spacing="1.8" fill="#7D8D84">02  PEOPLE, EXECUTION &amp; NOTIFICATIONS</text>
+<rect x="50" y="222" width="666" height="84" rx="12" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="1.5" filter="url(#cardShadow)"/>
+<rect x="50" y="222" width="666" height="42" rx="12" fill="#FBFCFA"/>
+<rect x="50" y="250" width="666" height="14" fill="#FBFCFA"/>
+<line x1="50" y1="264" x2="716" y2="264" stroke="#EDF1EC" stroke-width="1"/>
+<text x="68" y="250" class="sans" font-size="16.5" font-weight="700" letter-spacing="0.3" fill="#18261F">PLANT</text>
+<text x="698" y="249" text-anchor="end" class="mono" font-size="11" fill="#7D8D84">InnoDB</text>
+<rect x="68" y="269.5" width="26" height="19" rx="5" fill="#173F32"/><text x="81" y="283.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFF">PK</text>
+<text x="103" y="282.0" class="mono" font-size="13.5" fill="#2F3E36">plant_id</text>
+<text x="698" y="282.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<rect x="50" y="320" width="666" height="84" rx="12" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="1.5" filter="url(#cardShadow)"/>
+<rect x="50" y="320" width="666" height="42" rx="12" fill="#FBFCFA"/>
+<rect x="50" y="348" width="666" height="14" fill="#FBFCFA"/>
+<line x1="50" y1="362" x2="716" y2="362" stroke="#EDF1EC" stroke-width="1"/>
+<text x="68" y="348" class="sans" font-size="16.5" font-weight="700" letter-spacing="0.3" fill="#18261F">MACHINE_TYPE</text>
+<text x="698" y="347" text-anchor="end" class="mono" font-size="11" fill="#7D8D84">InnoDB</text>
+<rect x="68" y="367.5" width="26" height="19" rx="5" fill="#173F32"/><text x="81" y="381.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFF">PK</text>
+<text x="103" y="380.0" class="mono" font-size="13.5" fill="#2F3E36">machine_type_id</text>
+<text x="698" y="380.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<rect x="50" y="418" width="666" height="144" rx="12" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="1.5" filter="url(#cardShadow)"/>
+<rect x="50" y="418" width="666" height="42" rx="12" fill="#FBFCFA"/>
+<rect x="50" y="446" width="666" height="14" fill="#FBFCFA"/>
+<line x1="50" y1="460" x2="716" y2="460" stroke="#EDF1EC" stroke-width="1"/>
+<text x="68" y="446" class="sans" font-size="16.5" font-weight="700" letter-spacing="0.3" fill="#18261F">MACHINE</text>
+<text x="698" y="445" text-anchor="end" class="mono" font-size="11" fill="#7D8D84">InnoDB</text>
+<rect x="68" y="465.5" width="26" height="19" rx="5" fill="#173F32"/><text x="81" y="479.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFF">PK</text>
+<text x="103" y="478.0" class="mono" font-size="13.5" fill="#2F3E36">machine_id</text>
+<text x="698" y="478.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<rect x="68" y="495.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="81" y="509.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="103" y="508.0" class="mono" font-size="13.5" fill="#2F3E36">plant_id</text>
+<text x="698" y="508.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="688" y="520.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ PLANT.plant_id</text>
+<rect x="68" y="525.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="81" y="539.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="103" y="538.0" class="mono" font-size="13.5" fill="#2F3E36">machine_type_id</text>
+<text x="698" y="538.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="688" y="550.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ MACHINE_TYPE.machine_type_id</text>
+<rect x="50" y="576" width="666" height="84" rx="12" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="1.5" filter="url(#cardShadow)"/>
+<rect x="50" y="576" width="666" height="42" rx="12" fill="#FBFCFA"/>
+<rect x="50" y="604" width="666" height="14" fill="#FBFCFA"/>
+<line x1="50" y1="618" x2="716" y2="618" stroke="#EDF1EC" stroke-width="1"/>
+<text x="68" y="604" class="sans" font-size="16.5" font-weight="700" letter-spacing="0.3" fill="#18261F">MAINTENANCE_TYPE</text>
+<text x="698" y="603" text-anchor="end" class="mono" font-size="11" fill="#7D8D84">InnoDB</text>
+<rect x="68" y="623.5" width="26" height="19" rx="5" fill="#173F32"/><text x="81" y="637.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFF">PK</text>
+<text x="103" y="636.0" class="mono" font-size="13.5" fill="#2F3E36">maintenance_type_id</text>
+<text x="698" y="636.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<rect x="50" y="674" width="666" height="174" rx="12" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="1.5" filter="url(#cardShadow)"/>
+<rect x="50" y="674" width="666" height="42" rx="12" fill="#FBFCFA"/>
+<rect x="50" y="702" width="666" height="14" fill="#FBFCFA"/>
+<line x1="50" y1="716" x2="716" y2="716" stroke="#EDF1EC" stroke-width="1"/>
+<text x="68" y="702" class="sans" font-size="16.5" font-weight="700" letter-spacing="0.3" fill="#18261F">MAINTENANCE_SCHEDULE</text>
+<text x="698" y="701" text-anchor="end" class="mono" font-size="11" fill="#7D8D84">InnoDB</text>
+<rect x="68" y="721.5" width="26" height="19" rx="5" fill="#173F32"/><text x="81" y="735.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFF">PK</text>
+<text x="103" y="734.0" class="mono" font-size="13.5" fill="#2F3E36">schedule_id</text>
+<text x="698" y="734.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">BIGINT UNSIGNED</text>
+<rect x="68" y="751.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="81" y="765.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="103" y="764.0" class="mono" font-size="13.5" fill="#2F3E36">machine_id</text>
+<text x="698" y="764.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="688" y="776.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ MACHINE.machine_id</text>
+<rect x="68" y="781.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="81" y="795.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="103" y="794.0" class="mono" font-size="13.5" fill="#2F3E36">maintenance_type_id</text>
+<text x="698" y="794.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="688" y="806.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ MAINTENANCE_TYPE</text>
+<rect x="68" y="811.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="81" y="825.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="103" y="824.0" class="mono" font-size="13.5" fill="#2F3E36">created_by</text>
+<text x="698" y="824.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="688" y="836.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ USER_ACCOUNT.user_id</text>
+<rect x="784" y="222" width="666" height="84" rx="12" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="1.5" filter="url(#cardShadow)"/>
+<rect x="784" y="222" width="666" height="42" rx="12" fill="#FBFCFA"/>
+<rect x="784" y="250" width="666" height="14" fill="#FBFCFA"/>
+<line x1="784" y1="264" x2="1450" y2="264" stroke="#EDF1EC" stroke-width="1"/>
+<text x="802" y="250" class="sans" font-size="16.5" font-weight="700" letter-spacing="0.3" fill="#18261F">USER_ACCOUNT</text>
+<text x="1432" y="249" text-anchor="end" class="mono" font-size="11" fill="#7D8D84">InnoDB</text>
+<rect x="802" y="269.5" width="26" height="19" rx="5" fill="#173F32"/><text x="815" y="283.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFF">PK</text>
+<text x="837" y="282.0" class="mono" font-size="13.5" fill="#2F3E36">user_id</text>
+<text x="1432" y="282.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<rect x="784" y="320" width="666" height="234" rx="12" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="1.5" filter="url(#cardShadow)"/>
+<rect x="784" y="320" width="666" height="42" rx="12" fill="#FBFCFA"/>
+<rect x="784" y="348" width="666" height="14" fill="#FBFCFA"/>
+<line x1="784" y1="362" x2="1450" y2="362" stroke="#EDF1EC" stroke-width="1"/>
+<text x="802" y="348" class="sans" font-size="16.5" font-weight="700" letter-spacing="0.3" fill="#18261F">ALERT</text>
+<text x="1432" y="347" text-anchor="end" class="mono" font-size="11" fill="#7D8D84">InnoDB</text>
+<rect x="802" y="367.5" width="26" height="19" rx="5" fill="#173F32"/><text x="815" y="381.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFF">PK</text>
+<text x="837" y="380.0" class="mono" font-size="13.5" fill="#2F3E36">alert_id</text>
+<text x="1432" y="380.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">BIGINT UNSIGNED</text>
+<rect x="802" y="397.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="411.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="410.0" class="mono" font-size="13.5" fill="#2F3E36">machine_id</text>
+<text x="1432" y="410.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="1422" y="422.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ MACHINE.machine_id</text>
+<rect x="802" y="427.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="441.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="440.0" class="mono" font-size="13.5" fill="#2F3E36">schedule_id</text>
+<text x="1432" y="440.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">BIGINT UNSIGNED</text>
+<text x="1422" y="452.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ MAINTENANCE_SCHEDULE (NULL)</text>
+<rect x="802" y="457.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="471.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="470.0" class="mono" font-size="13.5" fill="#2F3E36">created_by</text>
+<text x="1432" y="470.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="1422" y="482.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ USER_ACCOUNT (NULL)</text>
+<rect x="802" y="487.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="501.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="500.0" class="mono" font-size="13.5" fill="#2F3E36">acknowledged_by</text>
+<text x="1432" y="500.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="1422" y="512.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ USER_ACCOUNT (NULL)</text>
+<rect x="802" y="517.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="531.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="530.0" class="mono" font-size="13.5" fill="#2F3E36">resolved_by</text>
+<text x="1432" y="530.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="1422" y="542.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ USER_ACCOUNT (NULL)</text>
+<rect x="784" y="568" width="666" height="264" rx="12" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="1.5" filter="url(#cardShadow)"/>
+<rect x="784" y="568" width="666" height="42" rx="12" fill="#FBFCFA"/>
+<rect x="784" y="596" width="666" height="14" fill="#FBFCFA"/>
+<line x1="784" y1="610" x2="1450" y2="610" stroke="#EDF1EC" stroke-width="1"/>
+<text x="802" y="596" class="sans" font-size="16.5" font-weight="700" letter-spacing="0.3" fill="#18261F">MAINTENANCE_WORK_ORDER</text>
+<text x="1432" y="595" text-anchor="end" class="mono" font-size="11" fill="#7D8D84">InnoDB</text>
+<rect x="802" y="615.5" width="26" height="19" rx="5" fill="#173F32"/><text x="815" y="629.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFF">PK</text>
+<text x="837" y="628.0" class="mono" font-size="13.5" fill="#2F3E36">work_order_id</text>
+<text x="1432" y="628.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">BIGINT UNSIGNED</text>
+<rect x="802" y="645.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="659.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="658.0" class="mono" font-size="13.5" fill="#2F3E36">machine_id</text>
+<text x="1432" y="658.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="1422" y="670.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ MACHINE.machine_id</text>
+<rect x="802" y="675.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="689.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="688.0" class="mono" font-size="13.5" fill="#2F3E36">maintenance_type_id</text>
+<text x="1432" y="688.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="1422" y="700.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ MAINTENANCE_TYPE</text>
+<rect x="802" y="705.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="719.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="718.0" class="mono" font-size="13.5" fill="#2F3E36">schedule_id</text>
+<text x="1432" y="718.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">BIGINT UNSIGNED</text>
+<text x="1422" y="730.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ MAINTENANCE_SCHEDULE (NULL)</text>
+<rect x="802" y="735.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="749.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="748.0" class="mono" font-size="13.5" fill="#2F3E36">alert_id</text>
+<text x="1432" y="748.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">BIGINT UNSIGNED</text>
+<text x="1422" y="760.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ ALERT.alert_id (UNIQUE, NULL)</text>
+<rect x="802" y="765.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="779.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="778.0" class="mono" font-size="13.5" fill="#2F3E36">assigned_user_id</text>
+<text x="1432" y="778.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="1422" y="790.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ USER_ACCOUNT (NULL)</text>
+<rect x="802" y="795.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="809.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="808.0" class="mono" font-size="13.5" fill="#2F3E36">created_by</text>
+<text x="1432" y="808.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="1422" y="820.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ USER_ACCOUNT.user_id</text>
+<rect x="784" y="846" width="666" height="144" rx="12" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="1.5" filter="url(#cardShadow)"/>
+<rect x="784" y="846" width="666" height="42" rx="12" fill="#FBFCFA"/>
+<rect x="784" y="874" width="666" height="14" fill="#FBFCFA"/>
+<line x1="784" y1="888" x2="1450" y2="888" stroke="#EDF1EC" stroke-width="1"/>
+<text x="802" y="874" class="sans" font-size="16.5" font-weight="700" letter-spacing="0.3" fill="#18261F">MAINTENANCE_ACTIVITY</text>
+<text x="1432" y="873" text-anchor="end" class="mono" font-size="11" fill="#7D8D84">InnoDB</text>
+<rect x="802" y="893.5" width="26" height="19" rx="5" fill="#173F32"/><text x="815" y="907.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFF">PK</text>
+<text x="837" y="906.0" class="mono" font-size="13.5" fill="#2F3E36">activity_id</text>
+<text x="1432" y="906.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">BIGINT UNSIGNED</text>
+<rect x="802" y="923.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="937.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="936.0" class="mono" font-size="13.5" fill="#2F3E36">work_order_id</text>
+<text x="1432" y="936.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">BIGINT UNSIGNED</text>
+<text x="1422" y="948.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ MAINTENANCE_WORK_ORDER</text>
+<rect x="802" y="953.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="967.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="966.0" class="mono" font-size="13.5" fill="#2F3E36">user_id</text>
+<text x="1432" y="966.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="1422" y="978.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ USER_ACCOUNT.user_id</text>
+<rect x="784" y="1004" width="666" height="174" rx="12" fill="#FFFFFF" stroke="#DCE5DE" stroke-width="1.5" filter="url(#cardShadow)"/>
+<rect x="784" y="1004" width="666" height="42" rx="12" fill="#FBFCFA"/>
+<rect x="784" y="1032" width="666" height="14" fill="#FBFCFA"/>
+<line x1="784" y1="1046" x2="1450" y2="1046" stroke="#EDF1EC" stroke-width="1"/>
+<text x="802" y="1032" class="sans" font-size="16.5" font-weight="700" letter-spacing="0.3" fill="#18261F">NOTIFICATION</text>
+<text x="1432" y="1031" text-anchor="end" class="mono" font-size="11" fill="#7D8D84">InnoDB</text>
+<rect x="802" y="1051.5" width="26" height="19" rx="5" fill="#173F32"/><text x="815" y="1065.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#FFF">PK</text>
+<text x="837" y="1064.0" class="mono" font-size="13.5" fill="#2F3E36">notification_id</text>
+<text x="1432" y="1064.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">BIGINT UNSIGNED</text>
+<rect x="802" y="1081.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="1095.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="1094.0" class="mono" font-size="13.5" fill="#2F3E36">user_id</text>
+<text x="1432" y="1094.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">INT UNSIGNED</text>
+<text x="1422" y="1106.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ USER_ACCOUNT.user_id</text>
+<rect x="802" y="1111.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="1125.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="1124.0" class="mono" font-size="13.5" fill="#2F3E36">alert_id</text>
+<text x="1432" y="1124.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">BIGINT UNSIGNED</text>
+<text x="1422" y="1136.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ ALERT (NULL)</text>
+<rect x="802" y="1141.5" width="26" height="19" rx="5" fill="#F4E8D5"/><text x="815" y="1155.0" text-anchor="middle" class="sans" font-size="10.5" font-weight="700" fill="#8A5A12">FK</text>
+<text x="837" y="1154.0" class="mono" font-size="13.5" fill="#2F3E36">work_order_id</text>
+<text x="1432" y="1154.0" text-anchor="end" class="sans" font-size="11.5" fill="#7D8D84">BIGINT UNSIGNED</text>
+<text x="1422" y="1166.0" text-anchor="end" class="sans" font-size="10" fill="#9A6A2A">→ MAINTENANCE_WORK_ORDER (NULL)</text>
+<line x1="50" y1="1212" x2="1450" y2="1212" stroke="#EDF0EA" stroke-width="1.2"/>
+<text x="50" y="1233" class="sans" font-size="10.5" letter-spacing="2" fill="#89938B">RELATIONAL SCHEMA · 10 TABLES · 10 PRIMARY KEYS · 21 FOREIGN KEY CONSTRAINTS</text>
+<text x="1450" y="1233" text-anchor="end" class="sans" font-size="10.5" letter-spacing="2" fill="#89938B">DATABASE SYSTEM · SEMESTER PROJECT</text>
+</svg>
